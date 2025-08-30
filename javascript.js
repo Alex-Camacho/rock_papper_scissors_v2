@@ -1,4 +1,4 @@
-//Generar número entre 1 y 100
+//Función para generar por ordenador número entre 1 y 100
 
 function getComputerChoice () {
     let random = Math.floor(Math.random() * 100) + 1;
@@ -12,3 +12,8 @@ function getComputerChoice () {
         return "scissors";
         }
     }
+
+
+function getHumanChoice () {
+    return prompt ("Rock, paper or scissors?","");
+}
