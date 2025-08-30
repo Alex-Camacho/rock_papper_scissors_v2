@@ -1,19 +1,57 @@
 //Función para generar por ordenador número entre 1 y 100
-
 function getComputerChoice () {
     let random = Math.floor(Math.random() * 100) + 1;
    
     if (random <= 33) {
         return "paper";
         } else if (random <= 66) {
-            return "rock";
+        return "rock";
         }
         else {
         return "scissors";
         }
     }
 
-
+//Función con prompt para elección de jugador
 function getHumanChoice () {
     return prompt ("Rock, paper or scissors?","");
 }
+
+//Variables para scores
+let humanScore = 0;
+let computerScore = 0;
+
+//Generación de elecciones
+const humanChoice = getHumanChoice().toLowerCase();
+const computerChoice = getComputerChoice();
+
+//Función para jugar rondas
+function playRound (humanChoice,computerChoice){
+    if (humanChoice === "rock" && computerChoice === "paper"){
+        computerScore++;
+        console.log("I win, paper beats rock.");
+    }   else if (humanChoice === "rock" && computerChoice === "scissors"){
+        humanScore++;
+        console.log("You win, rock beats scissors.");
+    }   else if (humanChoice === "rock" && computerChoice === "rock"){
+            console.log("Tie!");
+    }   else if (humanChoice === "paper" && computerChoice === "rock"){
+        humanScore++;
+        console.log("You win, paper beats rock.");
+    }   else if (humanChoice === "paper" && computerChoice === "scissors"){
+        computerScore++;
+        console.log("I win, scissors beats paper.");
+    }   else if (humanChoice === "paper" && computerChoice === "paper"){
+        console.log("Tie!");
+    }   else if (humanChoice === "scissors" && computerChoice === "rock"){
+        computerScore++;
+        console.log("I win, rock beats scissors");
+    }   else if (humanChoice === "scissors" && computerChoice === "paper"){
+        humanScore++;
+        console.log ("You win, scissors beats paper.");
+    }   else if (humanChoice === "scissors" && computerChoice === "scissors"){
+        console.log("Tie!")
+    }
+}
+
+
