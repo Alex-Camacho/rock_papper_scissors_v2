@@ -21,12 +21,13 @@ function getHumanChoice () {
 let humanScore = 0;
 let computerScore = 0;
 
-//Generación de elecciones
-const humanChoice = getHumanChoice().toLowerCase();
-const computerChoice = getComputerChoice();
 
 //Función para jugar rondas
-function playRound (humanChoice,computerChoice){
+function playRound (){
+    //Generación de elecciones
+    const humanChoice = getHumanChoice().toLowerCase();
+    const computerChoice = getComputerChoice();
+
     if (humanChoice === "rock" && computerChoice === "paper"){
         computerScore++;
         console.log("I win, paper beats rock.");
@@ -54,4 +55,19 @@ function playRound (humanChoice,computerChoice){
     }
 }
 
+//Función para jugar una partida de 5 rondas
+function playGame() {
+    playRound ();
+    playRound ();
+    playRound ();
+    playRound ();
+    playRound ();
+    if (humanScore > computerScore){
+        console.log("You win the game.");
+    }   else if (computerScore > humanScore) {
+        console.log("You lose the game.");
+    }   else {
+        console.log ("It's a tie.");
+    }
+}
 
