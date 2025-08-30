@@ -1,14 +1,14 @@
 //Generar número entre 1 y 100
-let getComputerChoice = Math.floor(Math.random() * 100) + 1;
-let computerChoice;
 
-if (getComputerChoice <= 33) {
-    computerChoice = "paper";
-    } else if (getComputerChoice <= 66) {
-        computerChoice = "rock";
+function getComputerChoice () {
+    let random = Math.floor(Math.random() * 100) + 1;
+   
+    if (random <= 33) {
+        return "paper";
+        } else if (random <= 66) {
+            return "rock";
+        }
+        else {
+        return "scissors";
+        }
     }
-    else {
-        computerChoice = "scissors";
-    }
-
-
