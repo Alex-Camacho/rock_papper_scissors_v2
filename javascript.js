@@ -12,10 +12,6 @@ function getComputerChoice () {
         }
     }
 
-/* //Función con prompt para elección de jugador
-function getHumanChoice () {
-    return prompt ("Rock, paper or scissors?","");
-} */
 
 //Variables para scores
 let humanScore = 0;
