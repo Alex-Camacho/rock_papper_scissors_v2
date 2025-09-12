@@ -6,12 +6,23 @@
     <title>Rock, Paper, Scissors</title>
     <script defer src="javascript.js"></script>
     <style>
-        body {background-color: black;}
+        body {
+            background-color: black;
+            color: white;
+        }
     </style>
 </head>
 <body>
     <button id="rock">Rock</button>
     <button id="paper">Paper</button>
     <button id="scissors">Scissors</button>
+
+    <p class="roundResult"></p>
+
+    <div class="score">
+        <h2>Score</h2>
+        <p class="humanDisplay">Human: <span id="hScore"></span></p>
+        <p class="computerDisplay">Computer: <span id="cScore"></span></p>
+    </div>
 </body>
 </html>

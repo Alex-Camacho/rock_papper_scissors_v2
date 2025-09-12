@@ -26,6 +26,13 @@ const rock = document.querySelector("#rock");
 const paper = document.querySelector("#paper");
 const scissors = document.querySelector("#scissors");
 
+//Variables para interfaz de resultados
+const roundResult = document.querySelector(".roundResult");
+const hScore = document.querySelector("#hScore");
+const cScore = document.querySelector("#cScore");
+
+
+//Event Listeners al pulsar botones
 rock.addEventListener("click", () => {
     let humanChoice = "rock";
     playRound("rock");
@@ -41,51 +48,70 @@ scissors.addEventListener("click", () => {
 
 //Función para jugar rondas
 function playRound (humanChoice){
-    //Generación de elecciones
-    //const humanChoice = getHumanChoice().toLowerCase();
+
     const computerChoice = getComputerChoice();
 
     if (humanChoice === "rock" && computerChoice === "paper"){
         computerScore++;
+        roundResult.textContent ="I win, paper beats rock.";
         console.log("I win, paper beats rock.");
     }   else if (humanChoice === "rock" && computerChoice === "scissors"){
         humanScore++;
+        roundResult.textContent ="You win, rock beats scissors.";
         console.log("You win, rock beats scissors.");
     }   else if (humanChoice === "rock" && computerChoice === "rock"){
+            roundResult.textContent = "Tie!";
             console.log("Tie!");
     }   else if (humanChoice === "paper" && computerChoice === "rock"){
         humanScore++;
+        roundResult.textContent = "You win, paper beats rock.";
         console.log("You win, paper beats rock.");
     }   else if (humanChoice === "paper" && computerChoice === "scissors"){
         computerScore++;
+        roundResult.textContent = "I win, scissors beats paper.";
         console.log("I win, scissors beats paper.");
     }   else if (humanChoice === "paper" && computerChoice === "paper"){
+        roundResult.textContent = "Tie!";
         console.log("Tie!");
     }   else if (humanChoice === "scissors" && computerChoice === "rock"){
         computerScore++;
+        roundResult.textContent = "I win, rock beats scissors";
         console.log("I win, rock beats scissors");
     }   else if (humanChoice === "scissors" && computerChoice === "paper"){
         humanScore++;
+        roundResult.textContent = "You win, scissors beats paper.";
         console.log ("You win, scissors beats paper.");
     }   else if (humanChoice === "scissors" && computerChoice === "scissors"){
+        roundResult.textContent = "Tie!";
         console.log("Tie!")
+    }
+
+    hScore.textContent = humanScore;
+    cScore.textContent =computerScore;
+
+    if (computerScore === 5 || humanScore === 5) {
+        showFinalMessage();
     }
 }
 
 
 
 //Función para jugar una partida de 5 rondas
-/* function playGame() {
-    playRound ();
-    playRound ();
-    playRound ();
-    playRound ();
-    playRound ();
-    if (humanScore > computerScore){
-        console.log("You win the game.");
-    }   else if (computerScore > humanScore) {
-        console.log("You lose the game.");
-    }   else {
-        console.log ("It's a tie.");
+
+
+function showFinalMessage(){
+    if(document.querySelector(".finalMessage")) return;
+
+    const matchResult = document.createElement("p");
+    matchResult.classList.add("finalMessage");
+
+    if (computerScore === 5){
+        matchResult.textContent = "I WIN THE GAME HAHAHA."
     }
-} */
+
+    else if (humanScore === 5){
+        matchResult.textContent = "NooOOooO you win..."
+    }
+
+    document.querySelector(".score").appendChild(matchResult);
+}
