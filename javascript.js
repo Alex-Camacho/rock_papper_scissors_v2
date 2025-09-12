@@ -12,20 +12,37 @@ function getComputerChoice () {
         }
     }
 
-//Función con prompt para elección de jugador
+/* //Función con prompt para elección de jugador
 function getHumanChoice () {
     return prompt ("Rock, paper or scissors?","");
-}
+} */
 
 //Variables para scores
 let humanScore = 0;
 let computerScore = 0;
 
+//Asignación de variables a botones
+const rock = document.querySelector("#rock");
+const paper = document.querySelector("#paper");
+const scissors = document.querySelector("#scissors");
+
+rock.addEventListener("click", () => {
+    let humanChoice = "rock";
+    playRound("rock");
+})
+
+paper.addEventListener("click", () => {
+    playRound("paper");
+})
+
+scissors.addEventListener("click", () => {
+    playRound("scissors");
+})
 
 //Función para jugar rondas
-function playRound (){
+function playRound (humanChoice){
     //Generación de elecciones
-    const humanChoice = getHumanChoice().toLowerCase();
+    //const humanChoice = getHumanChoice().toLowerCase();
     const computerChoice = getComputerChoice();
 
     if (humanChoice === "rock" && computerChoice === "paper"){
@@ -55,8 +72,10 @@ function playRound (){
     }
 }
 
+
+
 //Función para jugar una partida de 5 rondas
-function playGame() {
+/* function playGame() {
     playRound ();
     playRound ();
     playRound ();
@@ -69,5 +88,4 @@ function playGame() {
     }   else {
         console.log ("It's a tie.");
     }
-}
-
+} */
